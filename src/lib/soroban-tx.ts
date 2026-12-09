@@ -44,6 +44,13 @@ export const STRATAFLOW_ERROR_MAP: Record<number, string> = {
   15: 'Timeout refund rejected: agreement deadline has not yet elapsed',
   16: 'Cannot cancel an agreement that has already been funded',
   17: 'Protocol fee basis points exceeds protocol maximum ceiling (10%)',
+  18: 'There is no pending admin nomination to accept',
+  19: 'Dispute timeout window has not yet elapsed',
+  20: 'Amount must be greater than zero',
+  21: 'Milestone has not been submitted for review',
+  22: 'Agreement duration exceeds the 1 year maximum',
+  23: 'New arbiter must differ from the current arbiter',
+  24: 'Agreement duration must be at least 1 hour',
 };
 
 export class SorobanTxPipeline {

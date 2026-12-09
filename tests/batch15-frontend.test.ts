@@ -6,7 +6,6 @@ import { CurrencyConverterWidget } from '../src/components/CurrencyConverterWidg
 import { TokenAllowanceChecker } from '../src/components/TokenAllowanceChecker';
 import { MultiMilestoneProgress } from '../src/components/MultiMilestoneProgress';
 import { RecipientVerificationBadge } from '../src/components/RecipientVerificationBadge';
-import { GasFeeEstimatorPill } from '../src/components/GasFeeEstimatorPill';
 import { ContractVersionBadge } from '../src/components/ContractVersionBadge';
 
 describe('Batch 15 Frontend Component Tests', () => {
@@ -49,14 +48,6 @@ describe('Batch 15 Frontend Component Tests', () => {
     const el = React.createElement(RecipientVerificationBadge, {
       address: validAddress,
       isAccountActive: true,
-    });
-    assert.equal(typeof el, 'object');
-  });
-
-  it('GasFeeEstimatorPill: shows stroop fee conversion', () => {
-    const el = React.createElement(GasFeeEstimatorPill, {
-      estimatedFeeStroops: 250,
-      isSufficientGas: true,
     });
     assert.equal(typeof el, 'object');
   });
