@@ -14,7 +14,7 @@ test('SorobanTxPipeline Integration & Operation Builder Tests', async () => {
   );
 
   assert.ok(op);
-  assert.strictEqual(op.body().switch().name, 'invokeHostFunction');
+  assert.strictEqual(op.body.type, 'invokeHostFunction');
 
   const keypair = Keypair.random();
   const address = keypair.publicKey();

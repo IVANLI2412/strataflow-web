@@ -21,3 +21,12 @@ test('Soroban Error Code Mapping Unit Tests', async () => {
   assert.strictEqual(fallback, 'Contract error code: #999');
 });
 
+
+test('error map covers every contract Error variant (1-24)', () => {
+  for (let code = 1; code <= 24; code++) {
+    assert.ok(
+      STRATAFLOW_ERROR_MAP[code],
+      `missing message for contract error code ${code}`
+    );
+  }
+});

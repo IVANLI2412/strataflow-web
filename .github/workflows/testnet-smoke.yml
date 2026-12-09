@@ -1,0 +1,21 @@
+name: Testnet Contract Smoke Check
+
+# Simulates real calls against the deployed StrataFlow contract using the
+# dApp's own encoding, so SDK/protocol drift (e.g. a testnet protocol upgrade)
+# is caught before users hit it. Read-only: nothing is signed or submitted.
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      - run: npm install --ignore-scripts
+      - run: npm run smoke:testnet
